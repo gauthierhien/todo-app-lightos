@@ -26,6 +26,8 @@ import com.thelightphone.sdk.ui.LightIcon
 import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
+import com.thelightphone.sdk.ui.LightTheme
+import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
 import com.thelightphone.sdk.ui.gridUnitsAsDp
@@ -92,11 +94,16 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                     .lightClickable(onClickLabel = if (todo.done) "Uncheck" else "Check") { repo.toggle(todo.id) }
                     .padding(vertical = ROW_PADDING.gridUnitsAsDp()),
             ) {
-                LightIcon(
-                    icon = if (todo.done) LightIcons.SELECT_ON else LightIcons.SELECT_OFF,
-                    size = ICON_SIZE,
-                    contentDescription = if (todo.done) "Completed" else "Not completed",
-                )
+                // LightIcon always takes the theme's content color: a completed to-do gets the
+                // secondary gray as content, so the circle matches its struck-through text.
+                val colors = LightThemeTokens.colors
+                LightTheme(colors = if (todo.done) colors.copy(content = colors.contentSecondary) else colors) {
+                    LightIcon(
+                        icon = if (todo.done) LightIcons.SELECT_ON else LightIcons.SELECT_OFF,
+                        size = ICON_SIZE,
+                        contentDescription = if (todo.done) "Completed" else "Not completed",
+                    )
+                }
             }
             LightText(
                 text = todo.text,
