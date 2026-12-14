@@ -1,3 +1,24 @@
+# To-do for the Light Phone III
+
+One list of things to do. Nothing more.
+
+To-do is a community tool for LightOS, built with the [Light SDK](https://github.com/lightphone/light-sdk). The tool lives in [`tool/`](tool); the rest of this repository is the SDK it is built against.
+
+- **One list.** Open to-dos on top, completed ones below, checked and struck through.
+- **Quick to use.** Tap the circle to check or uncheck a to-do, tap its text to edit or delete it.
+- **Clean up in one go.** Clear all completed to-dos at once.
+- **Nothing more.** No dates, no reminders, no multiple lists, no account.
+
+## Privacy
+
+Your to-dos are stored only on your phone, in the tool's `todo` folder (visible in the Light Tool Manager, so they are included in your backups). The tool makes no network request: no account, no analytics, no tracking. The APK may list permissions such as `INTERNET` that come from the Light SDK itself; the tool does not use them.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+---
+
 # light-sdk
 or: a tool for building Tools
 
