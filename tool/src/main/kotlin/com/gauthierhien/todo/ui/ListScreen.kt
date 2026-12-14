@@ -1,5 +1,7 @@
 package com.gauthierhien.todo.ui
 
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -112,7 +114,7 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                 lighten = todo.done,
                 modifier = Modifier
                     .weight(1f)
-                    .lightClickable(onClickLabel = "Edit") { navigateTo({ EditScreen(it, todo.id) }) }
+                    .lightClickable(onClickLabel = "Edit") { edit(todo) }
                     .padding(vertical = ROW_PADDING.gridUnitsAsDp()),
             )
         }
@@ -125,11 +127,42 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
         }
     }
 
+    /**
+     * Tapping a text opens the LightOS text editor straight away (spec 4.2): SAVE keeps the new
+     * text (a blank one is ignored), the trash icon asks to delete, back changes nothing.
+     */
+    private fun edit(todo: Todo) {
+        editText(
+            title = "Edit To-do",
+            text = todo.text,
+            singleLine = true,
+            submitLabel = "SAVE",
+            rightBottomBarItem = LightBarButton.LightIcon(icon = LightIcons.TRASH, contentDescription = "Delete", onClick = {}),
+        ) { result ->
+            when (result) {
+                is LightTextEditResult.Submitted -> repo.edit(todo.id, result.text)
+                // Posted: with the SDK's built-in editor (no keyboard app, as on the emulator) the
+                // result arrives before the editor screen pops itself, which would pop the
+                // confirmation screen instead.
+                is LightTextEditResult.BottomBarItem -> mainHandler.post { confirmDelete(todo.id) }
+                LightTextEditResult.Cancelled -> Unit
+            }
+        }
+    }
+
+    private fun confirmDelete(id: String) {
+        navigateTo({ ConfirmScreen(it, "Delete this to-do?", "DELETE") }) { yes ->
+            if (yes == true) repo.delete(id)
+        }
+    }
+
     private fun confirmClear(count: Int) {
         navigateTo({ ConfirmScreen(it, TodoList.clearQuestion(count), "CLEAR") }) { yes ->
             if (yes == true) repo.clearCompleted()
         }
     }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     private companion object {
         const val ICON_SIZE = 1.6f
