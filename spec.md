@@ -57,7 +57,7 @@ Composants natifs du SDK en priorité (`LightTopBar`, `LightBottomBar`, `LightTe
 ### 4.2 Ajout et modification
 
 - `+` ouvre directement l'éditeur de texte LightOS (`editText`, titre « New To-do », bouton `SAVE`, une ligne). Valider ajoute la tâche, revenir n'ajoute rien.
-- Toucher le texte d'une tâche ouvre l'écran d'édition : titre « Edit To-do », champ du texte (ouvre `editText`), barre `CLOSE` / `SAVE` / `TRASH`. `BACK` en haut à gauche et glissement vers la droite pour revenir sans enregistrer.
+- Toucher le texte d'une tâche ouvre directement l'éditeur de texte LightOS (titre « Edit To-do », texte de la tâche, `SAVE` au centre, icône `TRASH` à droite). `SAVE` enregistre (texte vide ignoré), `TRASH` mène à la confirmation de suppression, le retour ne change rien. Demandé par Gauthier le 14 décembre 2026 : plus d'écran d'édition intermédiaire.
 
 ### 4.3 Confirmations
 

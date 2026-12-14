@@ -24,9 +24,10 @@ Light Phone III (USB cable, Tool Manager open): `./gradlew :tool:assembleDebug &
 
 ## Code layout
 
-- `TodoEntryPoint.kt`: Tool Manager folder `todo` (one path segment, backed up).
-- `ListScreen.kt`: initial screen (placeholder until S4).
-- Planned: `model/` and `logic/` and `store/` without any `android.*` import, covered by JVM tests; `ui/` for the screens (reuse `ScrollColumn`, `swipeBack` and `DeleteScreen` from Subscriptions).
+- `TodoEntryPoint.kt`: Tool Manager folder `todo` (one path segment, backed up), reload on restore, `TodoApp` holds the one `Repository`.
+- `model/Todo.kt`, `logic/TodoList.kt` (list rules, spec section 3), `store/Repository.kt` (todos.json, `.bad` fallback): no `android.*` import, covered by JVM tests.
+- `ui/`: `ListScreen` (initial; tapping a text opens `editText` directly, with SAVE and a TRASH item), `ConfirmScreen` (CANCEL / action, used for delete and clear), `Common.kt` (`Scaffold`, `ScrollColumn`, from Subscriptions).
+- Emulator scripting with `adb shell input`: wait about 2 s after each tap that opens the LightOS text editor, faster taps get lost.
 
 ## Data
 
