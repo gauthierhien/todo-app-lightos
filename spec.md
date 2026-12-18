@@ -51,12 +51,12 @@ Composants natifs du SDK en priorité (`LightTopBar`, `LightBottomBar`, `LightTe
 - `LightTopBar` : titre « To-do ».
 - Lignes : à gauche l'icône `LightIcons.SELECT_OFF` (à faire) ou `SELECT_ON` (terminée), toucher l'icône coche ou décoche. À droite le texte en `LightText` ; une tâche terminée est en `strikethrough = true, lighten = true`. Toucher le texte ouvre l'écran d'édition.
 - Tâches à faire puis terminées, dans une liste défilante (`ScrollColumn` de Subscriptions, ou `LightLazyScrollView` si la longueur l'exige).
-- `LightBottomBar` : `CLEAR` (seulement s'il existe au moins une tâche terminée) et `+` (icône `ADD`).
+- `LightBottomBar` : `CLEAR` (seulement s'il existe au moins une tâche terminée) et le crayon-plus (icône `COMPOSE_MESSAGE`, comme Notes et Timer).
 - Vide : « No to-dos yet. »
 
 ### 4.2 Ajout et modification
 
-- `+` ouvre directement l'éditeur de texte LightOS (`editText`, titre « New To-do », bouton `SAVE`, une ligne). Valider ajoute la tâche, revenir n'ajoute rien.
+- Le crayon-plus ouvre directement l'éditeur de texte LightOS (`editText`, titre « New To-do », bouton `SAVE`, une ligne). Valider ajoute la tâche, revenir n'ajoute rien.
 - Toucher le texte d'une tâche ouvre directement l'éditeur de texte LightOS (titre « Edit To-do », texte de la tâche, `SAVE` au centre, icône `TRASH` à droite). `SAVE` enregistre (texte vide ignoré), `TRASH` mène à la confirmation de suppression, le retour ne change rien. Demandé par Gauthier le 14 décembre 2026 : plus d'écran d'édition intermédiaire.
 
 ### 4.3 Confirmations

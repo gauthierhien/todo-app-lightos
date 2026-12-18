@@ -77,7 +77,7 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                     if (completed.isEmpty()) null
                     else LightBarButton.Text(text = "CLEAR", contentDescription = "Clear completed", onClick = { confirmClear(completed.size) }),
                     null,
-                    LightBarButton.LightIcon(icon = LightIcons.ADD, contentDescription = "Add", onClick = ::add),
+                    LightBarButton.LightIcon(icon = LightIcons.COMPOSE_MESSAGE, contentDescription = "New To-do", onClick = ::add),
                 ),
             )
         }
