@@ -2,6 +2,8 @@
 
 This repo is a clone of [lightphone/light-sdk](https://github.com/lightphone/light-sdk) (remote `upstream`, SDK 0.4.7). The tool lives only in `tool/` (`com.gauthierhien.todo`, label "To-do"); everything else is the SDK and stays untouched so `git pull upstream main` keeps working. Always pass `-R gauthierhien/todo-app-lightos` to `gh` (plain `gh` resolves to upstream). Commits use code@hien.design (repo-local git config).
 
+`README.md` (with `screenshots/`) presents the tool and is ours: keep our version on upstream merges.
+
 Naming: "todo" for everything internal (folder, repo, package, data folder `todo`), "To-do" for everything the user sees.
 
 A single list of to-dos: open ones on top, completed ones below, checked and struck through. Spec: `spec.md` (French). Submission notes: `SUBMISSION.md`. Linear project: "Todo App LightOS" (P-GAU-29), stories GAU-593 (S1 setup) to GAU-600 (S8 submission).
